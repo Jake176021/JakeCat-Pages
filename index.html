@@ -2,16 +2,12 @@
 <html lang="zh-CN">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>JakeCat v1.70 · 互动体验</title>
+<title>JakeCat v1.73 · 互动体验</title>
 <style>body{margin:0;background:#a8d21f}</style>
 <body>
 <template id="showcase">
   <style>
-    .brand span, .state { color: #19191a; }
-    .state { background: #ffffff45; }
-    .brand em, .kpm { color: #354817; }
-    #intro-toggle { color: #19191a; border-color: #19191a66; border-radius: 30px; white-space: nowrap; }
-    #intro-toggle:hover, #intro button:hover { background: #ffffff65; }
+    #intro button:hover { background: #ffffff65; }
     #intro {
       position: absolute; top: 45%; left: max(50%, 69vh); transform: translateY(-50%);
       width: min(46vw, 620px); color: #161618; z-index: 1; pointer-events: none;
@@ -62,9 +58,6 @@
       #intro h1 { font-size: 8vh; }
     }
     @media (max-width: 520px) {
-      header { gap: 6px; padding-inline: 10px; }
-      .brand { font-size: 0; }
-      .brand em { display: inline; margin: 0; }
       #intro button { padding-inline: min(3.5vw, 16px); }
     }
   </style>
@@ -83,9 +76,8 @@
       <button data-id="petHead">摸头</button><button data-id="sleep">睡觉</button>
     </nav>
   </section>
-  <button id="intro-toggle" aria-controls="intro" aria-expanded="true">收起介绍</button>
 </template>
-<script data-preview src="./jakecat.js?v=1.70"></script>
-<script>const e=document.querySelector("jakecat-pet").shadowRoot,t=document.getElementById("showcase");e.append(t.content);const n=e.getElementById("intro"),o=e.getElementById("intro-toggle");function s(e){n.hidden=!e,o.textContent=e?"收起介绍":"展开介绍",o.setAttribute("aria-expanded",String(e))}e.querySelector("header").append(o),e.getElementById("stage").before(n),e.getElementById("show-zone").click(),o.onclick=()=>s(n.hidden);const d=e.getElementById("poses"),r=n.querySelectorAll("button");function c(){const e=d.querySelector(".on").dataset.id;for(const t of r)t.setAttribute("aria-pressed",String(t.dataset.id===e))}for(const e of r)e.onclick=()=>{const t=d.querySelector('[data-id="'+e.dataset.id+'"]');t.classList.contains("on")||t.click()};new MutationObserver(c).observe(d,{subtree:!0,attributeFilter:["class"]}),c();for(const e of[n,o])e.addEventListener("pointerdown",e=>e.stopPropagation());const a=e.getElementById("cat");window.addEventListener("pointerdown",()=>{a.classList.contains("dragging")&&s(!1)});</script>
+<script data-preview src="./jakecat.js?v=1.73"></script>
+<script>const t=document.querySelector("jakecat-pet").shadowRoot,e=document.getElementById("showcase");t.append(e.content);const n=t.getElementById("intro");t.getElementById("stage").before(n);const o=t.getElementById("poses"),s=n.querySelectorAll("button");function i(){const t=o.querySelector(".on").dataset.id;for(const e of s)e.setAttribute("aria-pressed",String(e.dataset.id===t))}for(const t of s)t.onclick=()=>{const e=o.querySelector('[data-id="'+t.dataset.id+'"]');e.classList.contains("on")||e.click()};new MutationObserver(i).observe(o,{subtree:!0,attributeFilter:["class"]}),i(),n.addEventListener("pointerdown",t=>t.stopPropagation());const r=t.getElementById("stage"),a=t.getElementById("cat"),c=t.getElementById("gear");function l(){const t=n.getBoundingClientRect(),e=c.getBoundingClientRect(),o=e.right>t.left&&e.top<t.bottom;n.style.visibility=a.classList.contains("dragging")||o?"hidden":""}const d=new MutationObserver(l);d.observe(r,{attributes:!0,attributeFilter:["style"]}),d.observe(a,{attributes:!0,attributeFilter:["class","style"]}),new ResizeObserver(l).observe(n),l();</script>
 </body>
 </html>
