@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>JakeCat v1.73 · 互动体验</title>
+<title>JakeCat v1.75 · 互动体验</title>
 <style>body{margin:0;background:#a8d21f}</style>
 <body>
 <template id="showcase">
@@ -13,16 +13,16 @@
       width: min(46vw, 620px); color: #161618; z-index: 1; pointer-events: none;
     }
     #intro h1 {
-      font: 850 min(9.3vw, 138px)/1 system-ui, sans-serif; letter-spacing: -.018em;
+      font-size: min(9.3vw, 138px); line-height: 1; font-weight: normal; letter-spacing: -.018em;
       margin: 0 0 .19em -.025em; display: flex; align-items: flex-start;
     }
     #intro svg { width: .41em; margin: .025em 0 0 .1em; transform: rotate(18deg); }
-    #intro h2 { font-size: clamp(18px, 2.1vw, 32px); margin: 0 0 .65em; letter-spacing: .02em; }
+    #intro h2 { font-weight: normal; font-size: clamp(18px, 2.1vw, 32px); margin: 0 0 .65em; letter-spacing: .02em; }
     #intro p { font-size: clamp(14px, 1.15vw, 18px); margin: 0; line-height: 1.8; }
     #intro nav { display: flex; gap: clamp(5px, .7vw, 12px); margin-top: clamp(16px, 2vw, 32px); }
     #intro button {
       pointer-events: auto; color: inherit; border: 1.5px solid #161618; border-radius: 100px;
-      font-size: clamp(13px, 1.1vw, 17px); font-weight: 600; padding: .68em 1.32em;
+      font-size: clamp(13px, 1.1vw, 17px); padding: .68em 1.32em;
     }
     #intro button[aria-pressed="true"] { color: #d8ff72; background: #161618; }
     @media (max-aspect-ratio: 3/2) {
@@ -77,7 +77,7 @@
     </nav>
   </section>
 </template>
-<script data-preview src="./jakecat.js?v=1.73"></script>
+<script data-preview src="./jakecat.js?v=1.75"></script>
 <script>const t=document.querySelector("jakecat-pet").shadowRoot,e=document.getElementById("showcase");t.append(e.content);const n=t.getElementById("intro");t.getElementById("stage").before(n);const o=t.getElementById("poses"),s=n.querySelectorAll("button");function i(){const t=o.querySelector(".on").dataset.id;for(const e of s)e.setAttribute("aria-pressed",String(e.dataset.id===t))}for(const t of s)t.onclick=()=>{const e=o.querySelector('[data-id="'+t.dataset.id+'"]');e.classList.contains("on")||e.click()};new MutationObserver(i).observe(o,{subtree:!0,attributeFilter:["class"]}),i(),n.addEventListener("pointerdown",t=>t.stopPropagation());const r=t.getElementById("stage"),a=t.getElementById("cat"),c=t.getElementById("gear");function l(){const t=n.getBoundingClientRect(),e=c.getBoundingClientRect(),o=e.right>t.left&&e.top<t.bottom;n.style.visibility=a.classList.contains("dragging")||o?"hidden":""}const d=new MutationObserver(l);d.observe(r,{attributes:!0,attributeFilter:["style"]}),d.observe(a,{attributes:!0,attributeFilter:["class","style"]}),new ResizeObserver(l).observe(n),l();</script>
 </body>
 </html>
