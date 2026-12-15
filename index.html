@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JakeCat v1.70 · 互动体验</title>
+<style>body{margin:0;background:#a8d21f}</style>
+<body>
+<template id="showcase">
+  <style>
+    .brand span, .state { color: #19191a; }
+    .state { background: #ffffff45; }
+    .brand em, .kpm { color: #354817; }
+    #intro-toggle { color: #19191a; border-color: #19191a66; border-radius: 30px; white-space: nowrap; }
+    #intro-toggle:hover, #intro button:hover { background: #ffffff65; }
+    #intro {
+      position: absolute; top: 45%; left: max(50%, 69vh); transform: translateY(-50%);
+      width: min(46vw, 620px); color: #161618; z-index: 1; pointer-events: none;
+    }
+    #intro h1 {
+      font: 850 min(9.3vw, 138px)/1 system-ui, sans-serif; letter-spacing: -.018em;
+      margin: 0 0 .19em -.025em; display: flex; align-items: flex-start;
+    }
+    #intro svg { width: .41em; margin: .025em 0 0 .1em; transform: rotate(18deg); }
+    #intro h2 { font-size: clamp(18px, 2.1vw, 32px); margin: 0 0 .65em; letter-spacing: .02em; }
+    #intro p { font-size: clamp(14px, 1.15vw, 18px); margin: 0; line-height: 1.8; }
+    #intro nav { display: flex; gap: clamp(5px, .7vw, 12px); margin-top: clamp(16px, 2vw, 32px); }
+    #intro button {
+      pointer-events: auto; color: inherit; border: 1.5px solid #161618; border-radius: 100px;
+      font-size: clamp(13px, 1.1vw, 17px); font-weight: 600; padding: .68em 1.32em;
+    }
+    #intro button[aria-pressed="true"] { color: #d8ff72; background: #161618; }
+    @media (max-aspect-ratio: 3/2) {
+      #intro { left: auto; right: 3%; width: 41vw; }
+      #intro h1 { font-size: 8.7vw; }
+      #intro button { padding-inline: .9em; }
+    }
+    @media (max-aspect-ratio: 5/4) {
+      #intro { left: 6%; top: 4%; width: 88%; transform: none; }
+      #intro h1 { font-size: min(16vw, 9vh); }
+      #intro h2 { font-size: clamp(17px, 2.3vh, 28px); }
+      #intro nav { margin-top: 1.8vh; }
+      #intro button { padding-inline: 1.2em; }
+    }
+    @media (max-aspect-ratio: 3/4) and (min-height: 601px) {
+      #intro { top: calc(42vh - 27vw); transform: translateY(-50%); left: 8%; width: 84%; }
+      #intro h1 { font-size: min(18vw, 10vh); }
+      #intro h2 { font-size: clamp(19px, 2.6vh, 28px); }
+      #intro p { font-size: clamp(14px, 3.9vw, 18px); }
+      #intro nav { margin-top: 2.7vh; }
+    }
+    @media (max-height: 600px) {
+      #intro { top: 4%; transform: none; }
+      #intro h1 { font-size: min(8vw, 13vh); }
+      #intro p { font-size: 13px; line-height: 1.5; }
+      #intro h2 { margin-bottom: .35em; }
+      #intro nav { margin-top: 10px; }
+      #intro button { padding: .48em .8em; }
+    }
+    @media (max-aspect-ratio: 5/4) and (min-aspect-ratio: 4/5) and (max-height: 760px) {
+      #intro { top: 2%; }
+      #intro p { display: none; }
+      #intro h1 { font-size: 8vh; }
+    }
+    @media (max-width: 520px) {
+      header { gap: 6px; padding-inline: 10px; }
+      .brand { font-size: 0; }
+      .brand em { display: inline; margin: 0; }
+      #intro button { padding-inline: min(3.5vw, 16px); }
+    }
+  </style>
+  <section id="intro">
+    <h1>JakeCat<svg viewBox="0 0 60 60" fill="currentColor" aria-hidden="true">
+      <ellipse cx="9" cy="26" rx="6.3" ry="9" transform="rotate(-25 9 26)"/>
+      <ellipse cx="22" cy="13" rx="6.7" ry="9.7" transform="rotate(-9 22 13)"/>
+      <ellipse cx="39" cy="13" rx="6.7" ry="9.7" transform="rotate(9 39 13)"/>
+      <ellipse cx="52" cy="26" rx="6.3" ry="9" transform="rotate(25 52 26)"/>
+      <path d="M30 26C22 26 10 40 10 47C10 57 21 55 26 53Q30 51 35 53C42 56 51 56 51 47C51 39 39 26 30 26Z"/>
+    </svg></h1>
+    <h2>陪你敲键盘的网页小猫</h2>
+    <p>敲几个字，看它跟着拍键。<br>划过额头摸摸它，按住就能拖动。</p>
+    <nav aria-label="体验动作">
+      <button data-id="idle">自动</button><button data-id="typing">打字</button>
+      <button data-id="petHead">摸头</button><button data-id="sleep">睡觉</button>
+    </nav>
+  </section>
+  <button id="intro-toggle" aria-controls="intro" aria-expanded="true">收起介绍</button>
+</template>
+<script data-preview src="./jakecat.js?v=1.70"></script>
+<script>const e=document.querySelector("jakecat-pet").shadowRoot,t=document.getElementById("showcase");e.append(t.content);const n=e.getElementById("intro"),o=e.getElementById("intro-toggle");function s(e){n.hidden=!e,o.textContent=e?"收起介绍":"展开介绍",o.setAttribute("aria-expanded",String(e))}e.querySelector("header").append(o),e.getElementById("stage").before(n),e.getElementById("show-zone").click(),o.onclick=()=>s(n.hidden);const d=e.getElementById("poses"),r=n.querySelectorAll("button");function c(){const e=d.querySelector(".on").dataset.id;for(const t of r)t.setAttribute("aria-pressed",String(t.dataset.id===e))}for(const e of r)e.onclick=()=>{const t=d.querySelector('[data-id="'+e.dataset.id+'"]');t.classList.contains("on")||t.click()};new MutationObserver(c).observe(d,{subtree:!0,attributeFilter:["class"]}),c();for(const e of[n,o])e.addEventListener("pointerdown",e=>e.stopPropagation());const a=e.getElementById("cat");window.addEventListener("pointerdown",()=>{a.classList.contains("dragging")&&s(!1)});</script>
+</body>
+</html>
