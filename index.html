@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-CN">
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>JakeCat v1.94 · 互动体验</title>
 <style>html,body{height:100%;overflow:hidden;margin:0;background:#a8d21f}</style>
 <body>
@@ -92,6 +92,30 @@
     @media (min-aspect-ratio: 3/2) and (max-width: 850px) {
       #intro nav { width: 100%; }
     }
+    /* 手机布局只属于体验页，嵌入脚本继续使用桌宠的定位和缩放。 */
+    #app.phone main {
+      position: absolute; height: auto;
+      inset: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+      --ribbon-height: min(26vw, 13vh);
+      --ribbon-height: min(26vw, 13dvh);
+    }
+    #app.phone :is(#intro, #panel, #gear) { display: none; }
+    #app.phone #stage {
+      left: 50%; top: calc(50% + var(--ribbon-height) / 2); bottom: auto;
+      width: calc(360 * var(--unit)); height: calc(320 * var(--unit));
+      transform: translate(calc(-169 * var(--unit)), calc(-173 * var(--unit))) !important;
+      translate: var(--pan-x, 0px) var(--pan-y, 0px);
+      transition: translate .28s cubic-bezier(.2,.7,.3,1);
+    }
+    #app.phone.panning #stage { transition: none; }
+    #app.phone #cat {
+      width: 100% !important; height: 100%;
+      transition: translate .20s ease-in-out;
+    }
+    /* 拎起时键盘会向右倾斜，给右边缘和耳尖留出摆动空间。 */
+    #app.phone #cat.dragging, #app.phone #stage:has(#put-down:not([hidden])) #cat {
+      translate: -18.4% 5.4%; transition-duration: .135s;
+    }
   </style>
   <svg id="ribbon" aria-hidden="true">
     <path id="ribbon-curve" fill="none" stroke="#f7f6f0"/>
@@ -112,6 +136,6 @@
   </section>
 </template>
 <script data-preview src="./jakecat.js?v=1.94"></script>
-<script>const t=document.querySelector("jakecat-pet").shadowRoot,e=document.getElementById("showcase");t.append(e.content);const n=t.getElementById("intro"),o=t.getElementById("ribbon"),i=t.getElementById("ribbon-words"),s=i.textContent.trim()+" ";function r(){const{width:e,height:n}=o.getBoundingClientRect();if(!e||!n)return;const r=t.getElementById("ribbon-curve"),a=o.querySelector("animate"),c=.5*n,l=.34*n,d=.74*n;r.setAttribute("d",`M${.1*-e} ${l}\n      C${.1*e} ${l} ${.27*e} ${d} ${.5*e} ${d}\n      S${.9*e} ${l} ${1.1*e} ${l}`),r.setAttribute("stroke-width",c),o.style.fontSize=.54*c+"px",i.textContent=s.repeat(2);const u=i.getSubStringLength(0,s.length);u&&(i.textContent=s.repeat(Math.ceil(r.getTotalLength()/u)+1),a.setAttribute("to",-u),a.setAttribute("dur",u/Math.min(50,.6*c)+"s"),a.beginElement())}t.getElementById("stage").before(o,n);const a=matchMedia("(prefers-reduced-motion: reduce)");function c(){a.matches?o.pauseAnimations():o.unpauseAnimations()}a.addEventListener("change",c),c(),document.fonts.ready.then(()=>new ResizeObserver(r).observe(o));const l=t.getElementById("poses"),d=n.querySelector("nav"),u=Array.from(l.querySelectorAll("button[data-id]"),t=>{const e=document.createElement("button");return e.dataset.id=t.dataset.id,e.textContent=t.textContent,e.onclick=()=>{t.classList.contains("on")||t.click()},d.append(e),{button:e,pose:t}});function b(){for(const{button:t,pose:e}of u)t.setAttribute("aria-pressed",String(e.classList.contains("on")))}new MutationObserver(b).observe(l,{subtree:!0,attributeFilter:["class"]}),b(),n.addEventListener("pointerdown",t=>t.stopPropagation());const g=t.getElementById("stage"),h=t.getElementById("cat"),m=n.querySelector("h1"),y=t.getElementById("panel");function p(){if(h.classList.contains("dragging"))return void(n.style.visibility="hidden");const t=n.getBoundingClientRect(),e=h.getBoundingClientRect(),o=e.top+54*e.height/320-16<t.bottom?Math.max(0,e.right+10-t.left):0,i=innerWidth-t.left-12,s=o>0&&i-o<Math.min(245,.65*t.width);if(n.style.visibility=s?"hidden":"",s)return;const r=Math.max(0,Math.min(o,i-m.offsetWidth));n.style.setProperty("--intro-shift",r+"px"),n.style.setProperty("--content-shift",o+"px"),n.style.setProperty("--content-room",i-o+"px");const a=y.classList.contains("open")&&y.getBoundingClientRect();for(const t of n.children){const e=a&&t.getBoundingClientRect(),n=e&&e.top<a.bottom+8&&e.bottom>a.top-8&&e.left<a.right+8&&e.right>a.left-8;t.style.visibility=n?"hidden":""}}const f=new MutationObserver(p);f.observe(y,{attributes:!0,attributeFilter:["class","style"]}),f.observe(g,{attributes:!0,attributeFilter:["style"]}),f.observe(h,{attributes:!0,attributeFilter:["class","style"]}),new ResizeObserver(p).observe(n),p();</script>
+<script>const t=document.querySelector("jakecat-pet").shadowRoot,e=document.getElementById("showcase");t.append(e.content);const n=t.getElementById("intro"),i=t.getElementById("ribbon"),o=t.getElementById("ribbon-words"),s=o.textContent.trim()+" ";function r(){const{width:e,height:n}=i.getBoundingClientRect();if(!e||!n)return;const r=t.getElementById("ribbon-curve"),a=i.querySelector("animate"),c=.5*n,l=.34*n,d=.74*n;r.setAttribute("d",`M${.1*-e} ${l}\n      C${.1*e} ${l} ${.27*e} ${d} ${.5*e} ${d}\n      S${.9*e} ${l} ${1.1*e} ${l}`),r.setAttribute("stroke-width",c),i.style.fontSize=.54*c+"px",o.textContent=s.repeat(2);const p=o.getSubStringLength(0,s.length);p&&(o.textContent=s.repeat(Math.ceil(r.getTotalLength()/p)+1),a.setAttribute("to",-p),a.setAttribute("dur",p/Math.min(50,.6*c)+"s"),a.beginElement())}t.getElementById("stage").before(i,n);const a=matchMedia("(prefers-reduced-motion: reduce)");function c(){a.matches?i.pauseAnimations():i.unpauseAnimations()}a.addEventListener("change",c),c(),document.fonts.ready.then(()=>new ResizeObserver(r).observe(i));const l=t.getElementById("poses"),d=n.querySelector("nav"),p=Array.from(l.querySelectorAll("button[data-id]"),t=>{const e=document.createElement("button");return e.dataset.id=t.dataset.id,e.textContent=t.textContent,e.onclick=()=>{t.classList.contains("on")||t.click()},d.append(e),{button:e,pose:t}});function m(){for(const{button:t,pose:e}of p)t.setAttribute("aria-pressed",String(e.classList.contains("on")))}new MutationObserver(m).observe(l,{subtree:!0,attributeFilter:["class"]}),m(),n.addEventListener("pointerdown",t=>t.stopPropagation());const u=t.getElementById("stage"),g=t.getElementById("cat"),h=n.querySelector("h1"),y=t.getElementById("panel"),b=t.getElementById("app"),f=matchMedia("(max-width: 767px), (max-width: 1024px) and (max-height: 540px)"),v={pointer:null,x:0,y:0,limitX:0,limitY:0};function x(){v.pointer=null,b.classList.remove("panning"),b.style.removeProperty("--pan-x"),b.style.removeProperty("--pan-y")}function E(){if(x(),b.classList.toggle("phone",f.matches),!f.matches)return;y.classList.contains("open")&&t.getElementById("gear").click();const e=u.parentElement.getBoundingClientRect(),n=e.height-i.getBoundingClientRect().height,o=Math.max(.1,Math.min((e.width-12)/254,(n-20)/232));b.style.setProperty("--unit",o+"px"),v.limitX=Math.max(0,(e.width-254*o)/2-14),v.limitY=Math.max(0,(n-232*o)/2-14)}g.addEventListener("pointerdown",t=>{f.matches&&t.isPrimary&&(v.pointer=t.pointerId,v.x=t.clientX,v.y=t.clientY)}),g.addEventListener("pointermove",t=>{if(v.pointer!==t.pointerId||!g.classList.contains("dragging"))return;b.classList.add("panning");const e=(t,e)=>Math.max(-e,Math.min(e,t))+"px";b.style.setProperty("--pan-x",e(t.clientX-v.x,v.limitX)),b.style.setProperty("--pan-y",e(t.clientY-v.y,v.limitY))});for(const t of["pointerup","pointercancel","lostpointercapture"])g.addEventListener(t,t=>{t.pointerId===v.pointer&&x()});function B(){if(f.matches)return;if(g.classList.contains("dragging"))return void(n.style.visibility="hidden");const t=n.getBoundingClientRect(),e=g.getBoundingClientRect(),i=e.top+54*e.height/320-16<t.bottom?Math.max(0,e.right+10-t.left):0,o=innerWidth-t.left-12,s=i>0&&o-i<Math.min(245,.65*t.width);if(n.style.visibility=s?"hidden":"",s)return;const r=Math.max(0,Math.min(i,o-h.offsetWidth));n.style.setProperty("--intro-shift",r+"px"),n.style.setProperty("--content-shift",i+"px"),n.style.setProperty("--content-room",o-i+"px");const a=y.classList.contains("open")&&y.getBoundingClientRect();for(const t of n.children){const e=a&&t.getBoundingClientRect(),n=e&&e.top<a.bottom+8&&e.bottom>a.top-8&&e.left<a.right+8&&e.right>a.left-8;t.style.visibility=n?"hidden":""}}new ResizeObserver(E).observe(u.parentElement),f.addEventListener("change",E),E();const w=new MutationObserver(B);w.observe(y,{attributes:!0,attributeFilter:["class","style"]}),w.observe(u,{attributes:!0,attributeFilter:["style"]}),w.observe(g,{attributes:!0,attributeFilter:["class","style"]}),new ResizeObserver(B).observe(n),B();</script>
 </body>
 </html>
