@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>JakeCat v1.84 · 互动体验</title>
+<title>JakeCat v1.85 · 互动体验</title>
 <style>html,body{height:100%;overflow:hidden;margin:0;background:#a8d21f}</style>
 <body>
 <template id="showcase">
@@ -107,7 +107,7 @@
     <nav aria-label="体验动作"></nav>
   </section>
 </template>
-<script data-preview src="./jakecat.js?v=1.84"></script>
+<script data-preview src="./jakecat.js?v=1.85"></script>
 <script>const t=document.querySelector("jakecat-pet").shadowRoot,e=document.getElementById("showcase");t.append(e.content);const n=t.getElementById("intro"),o=t.getElementById("ribbon");function s(){const{width:e,height:n}=o.getBoundingClientRect();if(!e||!n)return;const s=t.getElementById("ribbon-curve"),i=t.getElementById("ribbon-words"),r=o.querySelector("animate"),a=.5*n,c=.34*n,d=.74*n;s.setAttribute("d",`M${.1*-e} ${c}\n      C${.1*e} ${c} ${.27*e} ${d} ${.5*e} ${d}\n      S${.9*e} ${c} ${1.1*e} ${c}`),s.setAttribute("stroke-width",a),o.style.fontSize=.54*a+"px";const u="敲一下，喵一下 · JakeCat · ";i.textContent=u.repeat(2);const l=i.getSubStringLength(0,20);l&&(i.textContent=u.repeat(Math.ceil(s.getTotalLength()/l)+1),r.setAttribute("to",-l),r.setAttribute("dur",l/Math.min(50,.6*a)+"s"),r.beginElement())}t.getElementById("stage").before(o,n);const i=matchMedia("(prefers-reduced-motion: reduce)");function r(){i.matches?o.pauseAnimations():o.unpauseAnimations()}i.addEventListener("change",r),r(),document.fonts.ready.then(()=>new ResizeObserver(s).observe(o));const a=t.getElementById("poses"),c=n.querySelector("nav"),d=Array.from(a.querySelectorAll("button[data-id]"),t=>{const e=document.createElement("button");return e.dataset.id=t.dataset.id,e.textContent=t.textContent,e.onclick=()=>{t.classList.contains("on")||t.click()},c.append(e),{button:e,pose:t}});function u(){for(const{button:t,pose:e}of d)t.setAttribute("aria-pressed",String(e.classList.contains("on")))}new MutationObserver(u).observe(a,{subtree:!0,attributeFilter:["class"]}),u(),n.addEventListener("pointerdown",t=>t.stopPropagation());const l=t.getElementById("stage"),b=t.getElementById("cat"),g=t.getElementById("gear");function m(){const t=n.getBoundingClientRect(),e=g.getBoundingClientRect(),o=e.right>t.left&&e.top<t.bottom;n.style.visibility=b.classList.contains("dragging")||o?"hidden":""}const y=new MutationObserver(m);y.observe(l,{attributes:!0,attributeFilter:["style"]}),y.observe(b,{attributes:!0,attributeFilter:["class","style"]}),new ResizeObserver(m).observe(n),m();</script>
 </body>
 </html>

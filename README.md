@@ -2,7 +2,7 @@
 
 一只陪你敲键盘的网页小猫。你打字，它跟着拍键。鼠标划过额头，它会冒出爱心。按住头或身体拖动，就能把它放到喜欢的位置。
 
-**[在线体验 JakeCat ↗](https://jake176021.github.io/JakeCat-Pages/)**
+**[在线体验 JakeCat ↗](https://jake176021.github.io/JakeCat-Pages/)**　按住 <kbd>⌘</kbd>（Mac）或 <kbd>Ctrl</kbd>（Windows / Linux）点击，在新标签页打开。
 
 ## 嵌入你的网站
 
