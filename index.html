@@ -2,65 +2,98 @@
 <html lang="zh-CN">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>JakeCat v1.81 · 互动体验</title>
-<style>body{margin:0;background:#a8d21f}</style>
+<title>JakeCat v1.84 · 互动体验</title>
+<style>html,body{height:100%;overflow:hidden;margin:0;background:#a8d21f}</style>
 <body>
 <template id="showcase">
   <style>
+    main { --ribbon-height: min(17vw, 26vh); }
+    #ribbon {
+      position: absolute; inset: 0 0 auto; width: 100%; height: var(--ribbon-height);
+      overflow: hidden; pointer-events: none; fill: #161618; white-space: pre;
+    }
     #intro button:hover { background: #ffffff65; }
     #intro {
-      position: absolute; top: 45%; left: max(50%, 69vh); transform: translateY(-50%);
+      position: absolute; top: calc(50% + var(--ribbon-height) * .35); left: max(50%, 69vh); transform: translateY(-50%);
       width: min(46vw, 620px); color: #161618; z-index: 1; pointer-events: none;
     }
     #intro h1 {
-      font-size: min(9.3vw, 138px); line-height: 1; font-weight: normal; letter-spacing: -.018em;
+      font-size: min(9.3vw, 17vh, 138px); line-height: 1; font-weight: normal; letter-spacing: -.018em;
       margin: 0 0 .19em -.025em; display: flex; align-items: flex-start;
     }
     #intro svg { width: .41em; margin: .025em 0 0 .1em; transform: rotate(18deg); }
     #intro h2 { font-weight: normal; font-size: clamp(18px, 2.1vw, 32px); margin: 0 0 .65em; letter-spacing: .02em; }
     #intro p { font-size: clamp(14px, 1.15vw, 18px); margin: 0; line-height: 1.8; }
-    #intro nav { display: flex; gap: clamp(5px, .7vw, 12px); margin-top: clamp(16px, 2vw, 32px); }
+    #intro nav {
+      display: grid; grid-template-columns: repeat(5, 1fr); width: min(100%, 31vw, 470px);
+      gap: clamp(5px, .7vw, 12px); margin-top: clamp(16px, 2vw, 32px);
+    }
     #intro button {
       pointer-events: auto; color: inherit; border: 1.5px solid #161618; border-radius: 100px;
-      font-size: clamp(13px, 1.1vw, 17px); padding: .68em 1.32em;
+      font-size: clamp(13px, 1.1vw, 17px); padding: .68em 0; white-space: nowrap;
     }
     #intro button[aria-pressed="true"] { color: #d8ff72; background: #161618; }
     @media (max-aspect-ratio: 3/2) {
       #intro { left: auto; right: 3%; width: 41vw; }
       #intro h1 { font-size: 8.7vw; }
-      #intro button { padding-inline: .9em; }
+      #intro nav { width: 100%; }
+    }
+    @media (max-height: 600px) {
+      #intro h1 { font-size: min(8vw, 13vh); }
+      #intro p { font-size: 13px; line-height: 1.5; }
+      #intro h2 { margin-bottom: .35em; }
+      #intro nav { margin-top: 10px; }
+      #intro button { padding-block: .48em; }
     }
     @media (max-aspect-ratio: 5/4) {
-      #intro { left: 6%; top: 4%; width: 88%; transform: none; }
-      #intro h1 { font-size: min(16vw, 9vh); }
-      #intro h2 { font-size: clamp(17px, 2.3vh, 28px); }
-      #intro nav { margin-top: 1.8vh; }
-      #intro button { padding-inline: 1.2em; }
+      main { --ribbon-height: 13vh; }
+      #intro { right: 7%; top: 15vh; width: max-content; transform: none; }
+      #intro h1 { font-size: 7.5vh; }
+      #intro h2 { font-size: clamp(16px, 2.3vh, 28px); }
+      #intro nav { margin-top: 1.5vh; width: min(86vw, 355px); }
     }
-    @media (max-aspect-ratio: 3/4) and (min-height: 601px) {
-      #intro { top: calc(42vh - 27vw); transform: translateY(-50%); left: 8%; width: 84%; }
+    @media (max-aspect-ratio: 4/5) {
+      main { --ribbon-height: min(26vw, 13vh); }
+      #intro { top: max(16vh, 29vh - 21vw); }
       #intro h1 { font-size: min(18vw, 10vh); }
       #intro h2 { font-size: clamp(19px, 2.6vh, 28px); }
       #intro p { font-size: clamp(14px, 3.9vw, 18px); }
       #intro nav { margin-top: 2.7vh; }
     }
-    @media (max-height: 600px) {
-      #intro { top: 4%; transform: none; }
-      #intro h1 { font-size: min(8vw, 13vh); }
-      #intro p { font-size: 13px; line-height: 1.5; }
-      #intro h2 { margin-bottom: .35em; }
-      #intro nav { margin-top: 10px; }
-      #intro button { padding: .48em .8em; }
-    }
-    @media (max-aspect-ratio: 5/4) and (min-aspect-ratio: 4/5) and (max-height: 760px) {
-      #intro { top: 2%; }
+    @media (max-aspect-ratio: 5/4) and (min-aspect-ratio: 3/5) and (max-height: 960px) {
+      #intro h1 { font-size: 7vh; }
+      #intro nav { margin-top: 1vh; }
+      #intro button { padding-block: .38em; }
       #intro p { display: none; }
-      #intro h1 { font-size: 8vh; }
     }
-    @media (max-width: 520px) {
-      #intro button { padding-inline: min(3.5vw, 16px); }
+    /* 接近方形的窗口里，动作排成一行，给下方的猫留空间。 */
+    @media (min-aspect-ratio: 4/5) and (max-aspect-ratio: 5/4) {
+      #intro p { display: none; }
+      #intro nav {
+        width: min(90vw, 590px); grid-template-columns: none;
+        grid-auto-flow: column; grid-auto-columns: 1fr;
+      }
+      #intro { right: 5%; }
+      #intro h1 { font-size: 7vh; }
+    }
+    @media (min-aspect-ratio: 3/5) and (max-aspect-ratio: 5/4) and (max-height: 580px) {
+      #intro h2, #intro p { display: none; }
+    }
+    @media (max-height: 380px) {
+      #intro p { display: none; }
+    }
+    @media (max-aspect-ratio: 5/4) and (max-height: 405px) {
+      #intro h1 { display: none; }
+    }
+    @media (min-aspect-ratio: 3/2) and (max-width: 850px) {
+      #intro nav { width: 100%; }
     }
   </style>
+  <svg id="ribbon" aria-hidden="true">
+    <path id="ribbon-curve" fill="none" stroke="#f7f6f0"/>
+    <text dy=".35em"><textPath id="ribbon-words" href="#ribbon-curve"></textPath></text>
+    <animate href="#ribbon-words" attributeName="startOffset" from="0" begin="indefinite" repeatCount="indefinite"/>
+  </svg>
   <section id="intro">
     <h1>JakeCat<svg viewBox="0 0 60 60" fill="currentColor" aria-hidden="true">
       <ellipse cx="9" cy="26" rx="6.3" ry="9" transform="rotate(-25 9 26)"/>
@@ -71,13 +104,10 @@
     </svg></h1>
     <h2>陪你敲键盘的网页小猫</h2>
     <p>敲几个字，看它跟着拍键。<br>划过额头摸摸它，按住就能拖动。</p>
-    <nav aria-label="体验动作">
-      <button data-id="idle">自动</button><button data-id="typing">打字</button>
-      <button data-id="petHead">摸头</button><button data-id="sleep">睡觉</button>
-    </nav>
+    <nav aria-label="体验动作"></nav>
   </section>
 </template>
-<script data-preview src="./jakecat.js?v=1.81"></script>
-<script>const t=document.querySelector("jakecat-pet").shadowRoot,e=document.getElementById("showcase");t.append(e.content);const n=t.getElementById("intro");t.getElementById("stage").before(n);const o=t.getElementById("poses"),s=n.querySelectorAll("button");function i(){const t=o.querySelector(".on").dataset.id;for(const e of s)e.setAttribute("aria-pressed",String(e.dataset.id===t))}for(const t of s)t.onclick=()=>{const e=o.querySelector('[data-id="'+t.dataset.id+'"]');e.classList.contains("on")||e.click()};new MutationObserver(i).observe(o,{subtree:!0,attributeFilter:["class"]}),i(),n.addEventListener("pointerdown",t=>t.stopPropagation());const r=t.getElementById("stage"),a=t.getElementById("cat"),c=t.getElementById("gear");function l(){const t=n.getBoundingClientRect(),e=c.getBoundingClientRect(),o=e.right>t.left&&e.top<t.bottom;n.style.visibility=a.classList.contains("dragging")||o?"hidden":""}const d=new MutationObserver(l);d.observe(r,{attributes:!0,attributeFilter:["style"]}),d.observe(a,{attributes:!0,attributeFilter:["class","style"]}),new ResizeObserver(l).observe(n),l();</script>
+<script data-preview src="./jakecat.js?v=1.84"></script>
+<script>const t=document.querySelector("jakecat-pet").shadowRoot,e=document.getElementById("showcase");t.append(e.content);const n=t.getElementById("intro"),o=t.getElementById("ribbon");function s(){const{width:e,height:n}=o.getBoundingClientRect();if(!e||!n)return;const s=t.getElementById("ribbon-curve"),i=t.getElementById("ribbon-words"),r=o.querySelector("animate"),a=.5*n,c=.34*n,d=.74*n;s.setAttribute("d",`M${.1*-e} ${c}\n      C${.1*e} ${c} ${.27*e} ${d} ${.5*e} ${d}\n      S${.9*e} ${c} ${1.1*e} ${c}`),s.setAttribute("stroke-width",a),o.style.fontSize=.54*a+"px";const u="敲一下，喵一下 · JakeCat · ";i.textContent=u.repeat(2);const l=i.getSubStringLength(0,20);l&&(i.textContent=u.repeat(Math.ceil(s.getTotalLength()/l)+1),r.setAttribute("to",-l),r.setAttribute("dur",l/Math.min(50,.6*a)+"s"),r.beginElement())}t.getElementById("stage").before(o,n);const i=matchMedia("(prefers-reduced-motion: reduce)");function r(){i.matches?o.pauseAnimations():o.unpauseAnimations()}i.addEventListener("change",r),r(),document.fonts.ready.then(()=>new ResizeObserver(s).observe(o));const a=t.getElementById("poses"),c=n.querySelector("nav"),d=Array.from(a.querySelectorAll("button[data-id]"),t=>{const e=document.createElement("button");return e.dataset.id=t.dataset.id,e.textContent=t.textContent,e.onclick=()=>{t.classList.contains("on")||t.click()},c.append(e),{button:e,pose:t}});function u(){for(const{button:t,pose:e}of d)t.setAttribute("aria-pressed",String(e.classList.contains("on")))}new MutationObserver(u).observe(a,{subtree:!0,attributeFilter:["class"]}),u(),n.addEventListener("pointerdown",t=>t.stopPropagation());const l=t.getElementById("stage"),b=t.getElementById("cat"),g=t.getElementById("gear");function m(){const t=n.getBoundingClientRect(),e=g.getBoundingClientRect(),o=e.right>t.left&&e.top<t.bottom;n.style.visibility=b.classList.contains("dragging")||o?"hidden":""}const y=new MutationObserver(m);y.observe(l,{attributes:!0,attributeFilter:["style"]}),y.observe(b,{attributes:!0,attributeFilter:["class","style"]}),new ResizeObserver(m).observe(n),m();</script>
 </body>
 </html>
