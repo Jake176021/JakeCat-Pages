@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>JakeCat v1.85 · 互动体验</title>
+<title>JakeCat v1.94 · 互动体验</title>
 <style>html,body{height:100%;overflow:hidden;margin:0;background:#a8d21f}</style>
 <body>
 <template id="showcase">
@@ -10,7 +10,7 @@
     main { --ribbon-height: min(17vw, 26vh); }
     #ribbon {
       position: absolute; inset: 0 0 auto; width: 100%; height: var(--ribbon-height);
-      overflow: hidden; pointer-events: none; fill: #161618; white-space: pre;
+      overflow: hidden; pointer-events: none; fill: #161618; white-space: pre; font-weight: 700;
     }
     #intro button:hover { background: #ffffff65; }
     #intro {
@@ -18,11 +18,15 @@
       width: min(46vw, 620px); color: #161618; z-index: 1; pointer-events: none;
     }
     #intro h1 {
-      font-size: min(9.3vw, 17vh, 138px); line-height: 1; font-weight: normal; letter-spacing: -.018em;
+      translate: var(--intro-shift, 0px) 0;
+      font-size: min(9.3vw, 17vh, 138px); line-height: 1; width: max-content; font-weight: 700; letter-spacing: -.018em;
       margin: 0 0 .19em -.025em; display: flex; align-items: flex-start;
     }
+    #intro > :not(h1) {
+      translate: var(--content-shift, 0px) 0; max-width: var(--content-room, 100%);
+    }
     #intro svg { width: .41em; margin: .025em 0 0 .1em; transform: rotate(18deg); }
-    #intro h2 { font-weight: normal; font-size: clamp(18px, 2.1vw, 32px); margin: 0 0 .65em; letter-spacing: .02em; }
+    #intro h2 { font-weight: 700; font-size: clamp(18px, 2.1vw, 32px); margin: 0 0 .65em; letter-spacing: .02em; }
     #intro p { font-size: clamp(14px, 1.15vw, 18px); margin: 0; line-height: 1.8; }
     #intro nav {
       display: grid; grid-template-columns: repeat(5, 1fr); width: min(100%, 31vw, 470px);
@@ -91,7 +95,7 @@
   </style>
   <svg id="ribbon" aria-hidden="true">
     <path id="ribbon-curve" fill="none" stroke="#f7f6f0"/>
-    <text dy=".35em"><textPath id="ribbon-words" href="#ribbon-curve"></textPath></text>
+    <text dy=".35em"><textPath id="ribbon-words" href="#ribbon-curve">敲一下，喵一下 · JakeCat · </textPath></text>
     <animate href="#ribbon-words" attributeName="startOffset" from="0" begin="indefinite" repeatCount="indefinite"/>
   </svg>
   <section id="intro">
@@ -107,7 +111,7 @@
     <nav aria-label="体验动作"></nav>
   </section>
 </template>
-<script data-preview src="./jakecat.js?v=1.85"></script>
-<script>const t=document.querySelector("jakecat-pet").shadowRoot,e=document.getElementById("showcase");t.append(e.content);const n=t.getElementById("intro"),o=t.getElementById("ribbon");function s(){const{width:e,height:n}=o.getBoundingClientRect();if(!e||!n)return;const s=t.getElementById("ribbon-curve"),i=t.getElementById("ribbon-words"),r=o.querySelector("animate"),a=.5*n,c=.34*n,d=.74*n;s.setAttribute("d",`M${.1*-e} ${c}\n      C${.1*e} ${c} ${.27*e} ${d} ${.5*e} ${d}\n      S${.9*e} ${c} ${1.1*e} ${c}`),s.setAttribute("stroke-width",a),o.style.fontSize=.54*a+"px";const u="敲一下，喵一下 · JakeCat · ";i.textContent=u.repeat(2);const l=i.getSubStringLength(0,20);l&&(i.textContent=u.repeat(Math.ceil(s.getTotalLength()/l)+1),r.setAttribute("to",-l),r.setAttribute("dur",l/Math.min(50,.6*a)+"s"),r.beginElement())}t.getElementById("stage").before(o,n);const i=matchMedia("(prefers-reduced-motion: reduce)");function r(){i.matches?o.pauseAnimations():o.unpauseAnimations()}i.addEventListener("change",r),r(),document.fonts.ready.then(()=>new ResizeObserver(s).observe(o));const a=t.getElementById("poses"),c=n.querySelector("nav"),d=Array.from(a.querySelectorAll("button[data-id]"),t=>{const e=document.createElement("button");return e.dataset.id=t.dataset.id,e.textContent=t.textContent,e.onclick=()=>{t.classList.contains("on")||t.click()},c.append(e),{button:e,pose:t}});function u(){for(const{button:t,pose:e}of d)t.setAttribute("aria-pressed",String(e.classList.contains("on")))}new MutationObserver(u).observe(a,{subtree:!0,attributeFilter:["class"]}),u(),n.addEventListener("pointerdown",t=>t.stopPropagation());const l=t.getElementById("stage"),b=t.getElementById("cat"),g=t.getElementById("gear");function m(){const t=n.getBoundingClientRect(),e=g.getBoundingClientRect(),o=e.right>t.left&&e.top<t.bottom;n.style.visibility=b.classList.contains("dragging")||o?"hidden":""}const y=new MutationObserver(m);y.observe(l,{attributes:!0,attributeFilter:["style"]}),y.observe(b,{attributes:!0,attributeFilter:["class","style"]}),new ResizeObserver(m).observe(n),m();</script>
+<script data-preview src="./jakecat.js?v=1.94"></script>
+<script>const t=document.querySelector("jakecat-pet").shadowRoot,e=document.getElementById("showcase");t.append(e.content);const n=t.getElementById("intro"),o=t.getElementById("ribbon"),i=t.getElementById("ribbon-words"),s=i.textContent.trim()+" ";function r(){const{width:e,height:n}=o.getBoundingClientRect();if(!e||!n)return;const r=t.getElementById("ribbon-curve"),a=o.querySelector("animate"),c=.5*n,l=.34*n,d=.74*n;r.setAttribute("d",`M${.1*-e} ${l}\n      C${.1*e} ${l} ${.27*e} ${d} ${.5*e} ${d}\n      S${.9*e} ${l} ${1.1*e} ${l}`),r.setAttribute("stroke-width",c),o.style.fontSize=.54*c+"px",i.textContent=s.repeat(2);const u=i.getSubStringLength(0,s.length);u&&(i.textContent=s.repeat(Math.ceil(r.getTotalLength()/u)+1),a.setAttribute("to",-u),a.setAttribute("dur",u/Math.min(50,.6*c)+"s"),a.beginElement())}t.getElementById("stage").before(o,n);const a=matchMedia("(prefers-reduced-motion: reduce)");function c(){a.matches?o.pauseAnimations():o.unpauseAnimations()}a.addEventListener("change",c),c(),document.fonts.ready.then(()=>new ResizeObserver(r).observe(o));const l=t.getElementById("poses"),d=n.querySelector("nav"),u=Array.from(l.querySelectorAll("button[data-id]"),t=>{const e=document.createElement("button");return e.dataset.id=t.dataset.id,e.textContent=t.textContent,e.onclick=()=>{t.classList.contains("on")||t.click()},d.append(e),{button:e,pose:t}});function b(){for(const{button:t,pose:e}of u)t.setAttribute("aria-pressed",String(e.classList.contains("on")))}new MutationObserver(b).observe(l,{subtree:!0,attributeFilter:["class"]}),b(),n.addEventListener("pointerdown",t=>t.stopPropagation());const g=t.getElementById("stage"),h=t.getElementById("cat"),m=n.querySelector("h1"),y=t.getElementById("panel");function p(){if(h.classList.contains("dragging"))return void(n.style.visibility="hidden");const t=n.getBoundingClientRect(),e=h.getBoundingClientRect(),o=e.top+54*e.height/320-16<t.bottom?Math.max(0,e.right+10-t.left):0,i=innerWidth-t.left-12,s=o>0&&i-o<Math.min(245,.65*t.width);if(n.style.visibility=s?"hidden":"",s)return;const r=Math.max(0,Math.min(o,i-m.offsetWidth));n.style.setProperty("--intro-shift",r+"px"),n.style.setProperty("--content-shift",o+"px"),n.style.setProperty("--content-room",i-o+"px");const a=y.classList.contains("open")&&y.getBoundingClientRect();for(const t of n.children){const e=a&&t.getBoundingClientRect(),n=e&&e.top<a.bottom+8&&e.bottom>a.top-8&&e.left<a.right+8&&e.right>a.left-8;t.style.visibility=n?"hidden":""}}const f=new MutationObserver(p);f.observe(y,{attributes:!0,attributeFilter:["class","style"]}),f.observe(g,{attributes:!0,attributeFilter:["style"]}),f.observe(h,{attributes:!0,attributeFilter:["class","style"]}),new ResizeObserver(p).observe(n),p();</script>
 </body>
 </html>
