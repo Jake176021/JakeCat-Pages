@@ -1,12 +1,12 @@
 # JakeCat
 
-一只陪你敲键盘的网页小猫。你打字，它跟着拍键。鼠标划过猫头，它会冒出爱心。按住头或身体向上拖动，就能拎起它。松手后，它会落到当前位置的下方。
+一只陪你敲键盘的网页小猫。你打字，它跟着拍键。鼠标划过猫头，它会冒出爱心。按住猫身向上拖动，就能拎起它。松手后，它会落到当前位置的下方。
 
 **[在线体验 JakeCat ↗](https://jake176021.github.io/JakeCat-Pages/)**　按住 <kbd>⌘</kbd>（Mac）或 <kbd>Ctrl</kbd>（Windows / Linux）点击，在新标签页打开。
 
 ## 嵌入你的网站
 
-把下面这行代码放在网页的 `</body>` 前，刷新页面，小猫就会出现在左下角。
+[打开嵌入演示 ↗](https://jake176021.github.io/JakeCat-Pages/demo.html)，试试打字、滚动页面和移动小猫。点「复制代码」，把这一行粘贴到网页的 `</body>` 前，刷新页面就能看到小猫。
 
 ```html
 <script defer src="https://jake176021.github.io/JakeCat-Pages/jakecat.js"></script>
